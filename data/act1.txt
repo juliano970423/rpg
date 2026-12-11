@@ -1,0 +1,79 @@
+# 第一幕：光榮的史詩
+# 節點 8 個。這一幕只教會玩家一件事：你愛上他了。
+
+@act 1
+
+@scene a1_altar
+@title 祭壇
+@art data/art/altar.txt
+@speaker 神諭
+@line 祭壇的空氣像凝固的鐵。
+@line 光自裂縫裡滲出，落在你劍身的鏽上。
+@line 「新的一百年開始了，聖劍。請準備。」
+@line 你聽見自己的聲音，卻想不起上一次說這句話是什麼時候。
+@choice 順應使命 | 聆聽神諭 | -> a1_vow
+
+@scene a1_vow
+@title 遴選
+@speaker 勇者
+@line 少年跪在祭壇前，雙手接過你。
+@line 他的手在發抖，卻笑得很用力。
+@line 「我叫艾德。請多指教，聖劍。」
+@choice 順應使命 | 告訴他：你是被選中的人 | -> a1_road
+@choice 有趣建議 | 問他怕不怕黑 | trust+1; set:knows_fear | -> a1_road
+@choice 違背常識 | 告訴他：這把劍不一定是禮物 | trust-1; set:doubted | -> a1_road
+
+@scene a1_road
+@title 旅途
+@speaker 勇者
+@line 官道兩側的麥田枯成灰白色。
+@line 一隻被啃掉半邊的野獸擋住去路。
+@line 艾德握緊你，掌心全是汗。
+@battle act1_mob
+@goto a1_village
+
+@scene a1_village
+@title 村莊
+@speaker 村民
+@line 村口的人跪了一地，沒有人抬頭。
+@line 他們說，魔王的手下昨夜帶走了三個孩子。
+@choice 順應使命 | 告訴他：先安頓村民 | -> a1_forest
+@choice 有趣建議 | 問他：你小時候也住在這種村子嗎 | trust+1 | -> a1_forest
+@choice 違背常識 | [flag:knows_fear] 告訴他：那些人不是魔王的手下 | trust-1; set:suspect | -> a1_forest
+
+@scene a1_forest
+@title 森林
+@speaker 神諭
+@line 樹皮上一圈一圈的紋路，像被抽乾的年輪。
+@line 你忽然想起，去年的樹不是長這樣。
+@choice 順應使命 | 引導他繞過異變區 | -> a1_gate
+@choice 有趣建議 | 要他摘一朵還活著的花 | trust+1; item:flower+1 | -> a1_gate
+
+@scene a1_gate
+@title 魔王城前
+@speaker 勇者
+@line 城牆像一整塊燒過的骨頭。
+@line 「聖劍，如果我回不去——」他停住，改口：「不會的。」
+@choice 順應使命 | 告訴他：你會活著回來 | trust+1 | -> a1_boss
+@choice 有趣建議 | 告訴他：你哼的歌很難聽 | trust+1 | -> a1_boss
+
+@scene a1_boss
+@title 魔王
+@speaker 魔王
+@line 王座上的東西已經不能稱為人。
+@line 牠的喉嚨裡只有一種聲音，像鐵在磨鐵。
+@line 艾德沒有猶豫。
+@battle act1_boss
+@goto a1_seal
+
+@scene a1_seal
+@title 封印
+@speaker 神諭
+@line 「勇者，請獻出你的身心，重塑封印。」
+@line 光從你劍身湧出，把他整個人都吞進去。
+@line 他回頭對你笑了一下，說了句什麼，你沒聽清。
+@choice 順應使命 | 引導他走進光裡 | crack+2 | -> a1_after
+
+@scene a1_after
+@interlude 一百年過去了。
+@goto a2_altar

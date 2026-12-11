@@ -1,0 +1,79 @@
+# 第二幕：舊劍重逢
+# 這一幕要做兩件事：讓玩家察覺不對勁，以及讓魔王用「你的招式」打你。
+
+@act 2
+
+@scene a2_altar
+@title 祭壇
+@art data/art/altar.txt
+@speaker 神諭
+@line 你醒來的時候，劍身被重新鑄過。
+@line 腦子裡有一段聲音，像被水泡爛的紙。
+@line 「……苦茶……還是那個產地……」
+@line 那不是神諭該說的話。
+@choice [item:ash>=2 && flag:has_blade==0] 儀式 | 以灰燼重鑄劍身（素材 -2） | item:ash-2; item:ember_blade+1; set:has_blade | -> a2_altar
+@choice [crack>=1 && flag:has_check==0] 儀式 | 解譯神諭雜訊（裂縫 -1） | crack-1; set:has_check | -> a2_altar
+@choice 順應使命 | 忽略雜訊，聆聽神諭 | -> a2_noise
+
+@scene a2_noise
+@title 神諭
+@speaker 神諭
+@line 「本次討伐：北方三鎮魔物、王都補給線、封印核心。」
+@line 「勇者資質：優。信仰：堅定。」
+@line 後面還有一行，字體歪斜，像被人從背面寫上來。
+@line 「……別讓他碰封印。」
+@choice 順應使命 | 記下這句話 | set:heard_warning | -> a2_town
+@choice 有趣建議 | 念給勇者聽，假裝是笑話 | trust+1 | -> a2_town
+
+@scene a2_town
+@title 王都
+@speaker 大臣
+@line 大臣在廊下喝著同一種苦茶，杯沿缺了一個角。
+@line 你記得那個缺口。一百年前它就在那裡。
+@line 「聖劍啊，這一次也拜託了。」他笑著說，牙齒一顆都沒少。
+@choice 順應使命 | 行禮 | -> a2_scar
+@choice 有趣建議 | 問勇者：你覺得他幾歲 | trust+1; set:tea | -> a2_scar
+
+@scene a2_scar
+@title 舊劍痕
+@speaker 勇者
+@line 城牆下有一道很深的劍痕，紋路你認得。
+@line 那是你自己的劍法。
+@line 「前人留下的吧。」他說。「真厲害。」
+@choice 順應使命 | 沉默 | -> a2_road
+@choice 違背常識 | [flag:tea] 告訴他：那道痕是我留下來的 | trust-1; set:scar | -> a2_road
+
+@scene a2_road
+@title 旅途
+@speaker 勇者
+@line 他是個安靜的孩子，走路時總踩在別人的腳印上。
+@line 休息時，他會用樹枝在土裡畫一把很小的劍。
+@choice 順應使命 | 要他早點睡 | -> a2_gate
+@choice 有趣建議 | 問他畫的是誰 | trust+1 | -> a2_gate
+
+@scene a2_gate
+@title 魔王城
+@speaker 神諭
+@line 城門開著。這一次，裡面有人在等。
+@choice 順應使命 | 拔劍 | -> a2_boss
+@choice 有趣建議 | 問他緊不緊張 | trust+1 | -> a2_boss
+
+@scene a2_boss
+@title 魔王
+@speaker 魔王
+@line 牠的起手式，和你教過的那個人一模一樣。
+@line 你認得那個假動作。你認得那個收劍的角度。
+@battle act2_boss
+@goto a2_seal
+
+@scene a2_seal
+@title 封印
+@speaker 魔王
+@line 牠倒下時，喉嚨裡滾出一句破碎的話。
+@line 「別……碰封印……」
+@line 神諭在你耳邊響起，溫柔得像什麼都沒發生。
+@choice 順應使命 | 引導他走進光裡 | crack+1; set:broke_second | -> a2_after
+
+@scene a2_after
+@interlude 又一百年。你已經數不清這是第幾次醒來。
+@goto a3_altar

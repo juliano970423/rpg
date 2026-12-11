@@ -1,0 +1,23 @@
+# 全部是「比例」，不是絕對值。改這裡不需要改一行程式。
+# 勇者
+hero.baseHp        100
+hero.baseAtk       20
+hero.baseDef       4
+hero.baseSpd       5
+
+# 魔王：血量 = 勇者攻擊 × 倍率 × (1 + 每輪增幅 × (輪-1))
+boss.hpMultiplier  3.5
+boss.atkDivisor    6.0
+boss.loopScale     0.15
+
+# 戰術：傷害倍率 / 承受傷害倍率
+tactic.aggressive.dmg   1.30
+tactic.aggressive.taken 1.30
+tactic.steady.dmg       1.00
+tactic.steady.taken     1.00
+tactic.guard.dmg        0.60
+tactic.guard.taken      0.50
+tactic.skill.taken      1.00
+
+# 聖劍技：一場一次
+skill.dmg               1.80

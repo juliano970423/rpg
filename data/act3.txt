@@ -1,0 +1,68 @@
+# 第三幕：拼湊真相
+# 這一幕是「拉鋸」。線索大多要冒著掉信賴的風險才拿得到。
+
+@act 3
+
+@scene a3_altar
+@title 祭壇
+@art data/art/altar.txt
+@speaker 神諭
+@line 裂縫變大了。你開始記得一些不該記得的事。
+@line 一雙遞給你劍的手。一句沒說完的再見。
+@choice 順應使命 | 繼續 | -> a3_supply
+
+@scene a3_supply
+@title 補給隊
+@speaker 勇者
+@line 王都的補給車隊繞過了災區，車上滿是糧食。
+@line 車伕說：這是給前線的。
+@choice 順應使命 | 當作沒看見 | -> a3_refugee
+@choice 違背常識 | 要他攔下車隊 | trust-1; set:supply | -> a3_refugee
+
+@scene a3_refugee
+@title 災民
+@speaker 災民
+@line 難民營裡沒有人唱歌。
+@line 一個老人認出勇者的徽章，吐了一口口水。
+@choice 順應使命 | 記住這一幕 | set:refugee | -> a3_priest
+@choice 有趣建議 | 把身上剩下的乾糧給那個孩子 | trust+1 | -> a3_priest
+
+@scene a3_priest
+@title 宮廷術士
+@speaker 術士
+@line 術士的房間裡擺著同一盆花，一百年沒換過。
+@line 你記得那盆花。你也記得它早就該枯了。
+@choice 順應使命 | 退出房間 | -> a3_ruin
+@choice 違背常識 | 要勇者翻閱桌上的名冊 | trust-1; set:priest | -> a3_ruin
+
+@scene a3_ruin
+@title 名冊
+@speaker 勇者
+@line 名冊上寫著歷代勇者的名字，每一個後面都只有一個字：封。
+@line 最下面一行是空白的。旁邊寫著他現在的名字。
+@choice 順應使命 | 合上名冊 | set:names | -> a3_doubt
+@choice 有趣建議 | 記下那個空白 | trust+1 | -> a3_doubt
+
+@scene a3_doubt
+@title 動搖
+@speaker 勇者
+@line 「聖劍。」他第一次沒有看著劍說話，而是看著天空。
+@line 「如果我說，我不想當英雄了呢。」
+@choice [trust>=5 && flag:names] 順應使命 | 告訴他：你可以不當 | trust+1 | -> a3_boss
+@choice [trust>=5 && flag:names] 有趣建議 | 告訴他：那就先活著 | trust+1 | -> a3_boss
+@choice 順應使命 | 告訴他：這是你的使命 | -> a3_fail
+
+@scene a3_fail
+@title 封印
+@speaker 神諭
+@line 他終究還是走進了光裡。
+@line 你沒有阻止他。你也不知道該怎麼阻止。
+@ending a
+
+@scene a3_boss
+@title 魔王
+@speaker 魔王
+@line 牠的動作慢了下來，像在等你認出牠。
+@line 牠沒有攻擊要害。一次都沒有。
+@battle act3_boss
+@goto a4_altar

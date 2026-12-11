@@ -1,4 +1,7 @@
+build*/
+save/
 *.exe
 *.o
 Makefile.win
 *.layout
+.vscode/

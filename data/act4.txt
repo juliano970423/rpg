@@ -1,0 +1,51 @@
+# 第四幕：熄滅永生之火
+# 三個結局都在這裡收束。條件全部寫在資料裡，程式一行都不用改。
+
+@act 4
+
+@scene a4_altar
+@title 祭壇
+@art data/art/altar.txt
+@speaker 神諭
+@line 最後一次了。
+@line 你劍身上的裂縫已經多到照不出完整的影子。
+@choice [crack>=2 && flag:has_resonance==0] 儀式 | 記憶共鳴（裂縫 -2） | crack-2; set:has_resonance | -> a4_altar
+@choice 順應使命 | 出發 | -> a4_oath
+
+@scene a4_oath
+@title 誓言
+@speaker 勇者
+@line 「我不知道一百年前發生過什麼。」
+@line 「但我知道，這一路是你陪著我走的。」
+@choice 順應使命 | 告訴他：走吧 | -> a4_march
+@choice 有趣建議 | 告訴他：其實我一直在騙你 | trust+1; set:confessed | -> a4_march
+@choice 違背常識 | [trust>=6] 告訴他全部真相 | trust-1; set:told_all | -> a4_march
+
+@scene a4_march
+@title 魔王城
+@speaker 魔王
+@line 牠站在那裡，像一面鏡子。
+@line 你舉起劍，牠也舉起劍。
+@battle act4_boss
+@goto a4_choice
+
+@scene a4_choice
+@title 選擇
+@speaker 勇者
+@line 光從裂縫裡湧出來，等著他走進去。
+@line 「聖劍。這次，我聽你的。」
+@choice 順應使命 | 讓他走進光裡 | -> a4_end_a
+@choice [trust<6] 違背常識 | 揭穿一切，逼他面對真相 | -> a4_end_b
+@choice [trust>=6 && flag:supply && flag:refugee && flag:priest && flag:names && flag:has_resonance] 違背常識 | 切斷祭壇的連結 | -> a4_end_c
+
+@scene a4_end_a
+@title 結局 A
+@ending a
+
+@scene a4_end_b
+@title 結局 B
+@ending b
+
+@scene a4_end_c
+@title 結局 C
+@ending c

@@ -1,0 +1,4 @@
+# id | type | 名稱 | 價值 | atk | def
+ash|material|餘燼|0
+flower|relic|還活著的花|0
+ember_blade|weapon|餘燼之刃|0|6|2
