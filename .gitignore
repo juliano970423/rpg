@@ -1,5 +1,5 @@
 build*/
-save/
+/save/
 *.exe
 *.o
 Makefile.win
